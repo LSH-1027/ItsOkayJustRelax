@@ -1,0 +1,19 @@
+# Netlify 헤더 설정.
+# netlify.toml과 달리 이 파일은 배포되는 폴더 안에 있어서,
+# 저장소 연결이든 web 폴더 드래그 앤 드롭이든 똑같이 적용된다.
+
+# 서비스 워커는 절대 캐시하면 안 된다.
+# 캐시되면 예전 워커가 계속 살아남아 새 배포가 반영되지 않는다.
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/index.html
+  Cache-Control: no-cache
+
+# MIME 타입이 틀리면 앱 설치가 안 된다
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: no-cache
+
+/icons/*
+  Cache-Control: public, max-age=604800
